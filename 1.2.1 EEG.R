@@ -59,6 +59,7 @@ eeg.markers %>% count(subject) %>% filter(n != markers.n) %>% mutate(diff = n - 
 #b22: block 2 restarted (amended by manual filter)
 #b23: 1 target missing
 #b25: 1 target missing
+#b26: 3 targets missing
 
 #check missing markers
 eeg.markers %>% count(subject, value) %>% 
