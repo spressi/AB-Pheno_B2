@@ -24,8 +24,9 @@ que.raw = read_csv2(path.que) %>%
          starts_with("FB02_"), #STAI trait (general anxiety)
          starts_with("SD")) #sociodemographics
 
-#que.raw %>% filter(subject %>% duplicated()) #no restarts of questionnaires
+#que.raw %>% filter(subject %>% duplicated(fromLast = T)) #restarts of questionnaires (immediately aborted)
 #que.raw %>% filter(if_any(starts_with("sias") | starts_with("FB02_"), is.na))
+que.raw = que.raw %>% filter(subject %>% duplicated(fromLast = T) == F) #only keep last entry of each subject code
 
 que = que.raw %>% mutate(
   #items 5, 9, & 11 have already been reversed in SoSciSurvey
@@ -77,4 +78,4 @@ que %>% checkContent(edu)
 que %>% checkContent(work)
 que %>% checkContent(hand)
 
-que %>% filter(comment %>% is.na() == F)
+que %>% filter(comment %>% is.na() == F) %>% pull(comment)
