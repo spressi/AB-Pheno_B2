@@ -36,11 +36,13 @@ eeg.markers = eeg.markers %>%
   #group_by(subject) %>% fill(trial, .direction = "down") %>% ungroup() %>% 
   fill(trial, .direction = "down") %>% mutate(trial = if_else(kind == "extra", NA, trial))
 
-#check extra markers of b22
-# eeg.markers %>% filter(subject == "b22", value == 210)
+#check extra markers of b22 & a30
+# eeg.markers %>% filter(subject == "b22", value == 210) #look for EOG start
 # eeg.markers %>% filter(subject == "b22", markerNum %in% {875 - 0:5})
 # eeg.markers %>% filter(subject == "b22", markerNum %in% {1131 - 0:5})
-eeg.markers = eeg.markers %>% filter((subject == "b22" & markerNum %in% {875:1130}) == F) #TODO use filter_out instead
+# eeg.markers %>% filter(subject == "a30", value == 210) #look for EOG start
+eeg.markers = eeg.markers %>% filter((subject == "b22" & markerNum %in% {875:1130}) == F,
+                                     (subject == "a30" & markerNum %in% c(1:8, 883:890)) == F) #TODO use filter_out instead
 
 # * Missing Markers -------------------------------------------------------
 eeg.markers %>% count(subject) %>% filter(n != markers.n) %>% mutate(diff = n - markers.n) #%>% arrange(n)
